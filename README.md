@@ -94,8 +94,11 @@ Electoral Commission feed ──(Vercel Cron, currently off)──▶ /api/cron/
   repeated or overlapping scrapes never duplicate data. History charts come straight
   from the snapshots. Each snapshot has a `stage`, `preliminary` or `official`; pages
   show the latest stage there is.
-- **Caching** (`src/lib/results.ts`): every query is a `'use cache'` function tagged
-  `results`, with the `results` cacheLife profile in `next.config.ts` as a safety net.
+- **Caching** (`src/lib/results.ts`): every query is a `'use cache: remote'` function
+  tagged `results` (or `booths`), with the `results` and `booths` cacheLife profiles in
+  `next.config.ts` as a safety net (daily and monthly). Remote, because plain
+  `'use cache'` is per-instance memory on Vercel, so each page regeneration re-read the
+  database, and that counts against Neon's monthly network transfer.
   All 71 electorate pages are prerendered via `generateStaticParams`. When the scraper
   stores something new it calls `revalidateTag("results", "max")`: visitors keep getting
   the cached page while a fresh one renders in the background. Postgres sees a handful

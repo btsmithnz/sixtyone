@@ -59,16 +59,19 @@ const STAGES = { official: "2026-official", preliminary: "2026-preliminary" };
 
 /**
  * Booth results only change when scripts/import-booths.ts runs, so they get
- * their own tag (scrapes don't throw them away) and refresh hourly: pages pick
- * up an import within the hour, or straight away on a redeploy.
+ * their own tag (scrapes don't throw them away) and a long cacheLife
+ * ("booths" in next.config.ts): pages pick up an import on the next deploy or
+ * a call to /api/revalidate. Remote-cached for the same reason as results
+ * (see RESULTS_TAG): the home page's standouts read every voting place in the
+ * country, and without a shared cache each page regeneration did that again.
  */
 export const BOOTHS_TAG = "booths";
 
 export async function getBoothResults(
   eNo: number,
 ): Promise<BoothResults | null> {
-  "use cache";
-  cacheLife("hours");
+  "use cache: remote";
+  cacheLife("booths");
   cacheTag(BOOTHS_TAG);
 
   const r = schema.boothResults;
@@ -273,8 +276,8 @@ const MAORI_FROM = 64;
  * smaller share). Standouts only count a place for its home electorates.
  */
 export async function getHomePlaces(): Promise<Record<number, number[]>> {
-  "use cache";
-  cacheLife("hours");
+  "use cache: remote";
+  cacheLife("booths");
   cacheTag(BOOTHS_TAG);
 
   const r = schema.boothResults;
@@ -345,8 +348,8 @@ export async function getNationalStandouts(): Promise<{
   standouts: NationalStandout[];
   best: BestPlace[];
 } | null> {
-  "use cache";
-  cacheLife("hours");
+  "use cache: remote";
+  cacheLife("booths");
   cacheTag(BOOTHS_TAG);
 
   const [homes, all] = await Promise.all([
