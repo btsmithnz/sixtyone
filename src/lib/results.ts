@@ -16,11 +16,20 @@ import { allocateSeats } from "./seats";
 import type { CountStage } from "./stage";
 
 /**
- * Every results query is cached with `use cache` under this tag. The scraper
- * calls revalidateTag(RESULTS_TAG, "max") when new data lands, and the
- * "results" cacheLife profile (next.config.ts) adds a time-based fallback.
- * Pages therefore come from the CDN/ISR cache, and Postgres only sees a
- * handful of queries per scrape, however many people visit.
+ * Every results query is cached with `use cache: remote` under this tag. The
+ * scraper calls revalidateTag(RESULTS_TAG, "max") when new data lands, and
+ * the "results" cacheLife profile (next.config.ts) adds a time-based
+ * fallback. Pages therefore come from the CDN/ISR cache, and Postgres only
+ * sees a handful of queries per scrape, however many people visit.
+ *
+ * Remote, not plain `use cache`: on Vercel, plain `use cache` lives in one
+ * function instance's memory, which rarely survives to the next request. Then
+ * every page that regenerates re-reads the database itself (each electorate
+ * page, each voting place page, the RSC and prefetch variants of each), all
+ * of it counting against Neon's network transfer. The remote cache (Vercel's
+ * Runtime Cache) is shared, so a query runs once per refresh, not once per
+ * page. Its entries are limited to 2 MB each: keep cached results summarised (one
+ * electorate's booth results, the biggest, are roughly 100 KB).
  */
 export const RESULTS_TAG = "results";
 
@@ -319,7 +328,7 @@ function seatsFor(
 }
 
 export async function getOverview(): Promise<Overview> {
-  "use cache";
+  "use cache: remote";
   cacheLife("results");
   cacheTag(RESULTS_TAG);
 
@@ -523,7 +532,7 @@ export async function getNationalHistory(): Promise<{
   version: number | null;
   points: NationalPoint[];
 }> {
-  "use cache";
+  "use cache: remote";
   cacheLife("results");
   cacheTag(RESULTS_TAG);
 
@@ -598,7 +607,7 @@ export type ElectorateDetail = {
 export async function getElectorateDetail(
   slug: string,
 ): Promise<ElectorateDetail | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("results");
   cacheTag(RESULTS_TAG);
 
@@ -774,7 +783,7 @@ async function resultsVersion(): Promise<number | null> {
  * it runs once per revalidation rather than once per visitor.
  */
 export async function getLastUpdated(): Promise<number | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("results");
   cacheTag(RESULTS_TAG);
   return resultsVersion();
