@@ -1,10 +1,10 @@
 {
  "source": "https://www.electionresults.govt.nz/electionresults_2026/",
- "fetchedAt": "2026-11-27T01:19:05.096Z",
+ "fetchedAt": "2026-12-07T00:00:00.000Z",
  "parties": [
   {
    "name": "National Party",
-   "votes": 819012,
+   "votes": 819014,
    "percent": 28.35,
    "electorateSeats": 40,
    "listSeats": 0,
@@ -12,7 +12,7 @@
   },
   {
    "name": "Labour Party",
-   "votes": 863238,
+   "votes": 863241,
    "percent": 29.88,
    "electorateSeats": 22,
    "listSeats": 14,
@@ -20,7 +20,7 @@
   },
   {
    "name": "Green Party",
-   "votes": 406356,
+   "votes": 406365,
    "percent": 14.06,
    "electorateSeats": 3,
    "listSeats": 14,
@@ -36,7 +36,7 @@
   },
   {
    "name": "New Zealand First Party",
-   "votes": 277565,
+   "votes": 277568,
    "percent": 9.6,
    "electorateSeats": 0,
    "listSeats": 12,
@@ -44,7 +44,7 @@
   },
   {
    "name": "Opportunity Party",
-   "votes": 175093,
+   "votes": 175097,
    "percent": 6.06,
    "electorateSeats": 0,
    "listSeats": 7,
@@ -100,7 +100,7 @@
   },
   {
    "name": "New Zealand Loyal",
-   "votes": 2043,
+   "votes": 2042,
    "percent": 0.07,
    "electorateSeats": 0,
    "listSeats": 0,
@@ -1332,13 +1332,13 @@
   {
    "eNo": 12,
    "name": "Hamilton East",
-   "votesCounted": 37394,
-   "candidateInformals": 394,
+   "votesCounted": 37416,
+   "candidateInformals": 380,
    "partyInformals": 174,
    "candidates": [
     {
      "name": "DANSEY, Georgie",
-     "votes": 16200
+     "votes": 16223
     },
     {
      "name": "GIELEN, Jacobus",
@@ -1346,33 +1346,33 @@
     },
     {
      "name": "HAMILTON, Ryan",
-     "votes": 16027
+     "votes": 16034
     },
     {
      "name": "LABOYRIE, Nicola",
-     "votes": 1917
+     "votes": 1922
     },
     {
      "name": "POCOCK, Naomi",
-     "votes": 1680
+     "votes": 1681
     }
    ],
    "parties": [
     {
      "name": "Labour Party",
-     "votes": 11516
+     "votes": 11522
     },
     {
      "name": "National Party",
-     "votes": 11445
+     "votes": 11448
     },
     {
      "name": "New Zealand First Party",
-     "votes": 3230
+     "votes": 3231
     },
     {
      "name": "Opportunity Party",
-     "votes": 2428
+     "votes": 2432
     },
     {
      "name": "ACT New Zealand",
@@ -1400,7 +1400,7 @@
     },
     {
      "name": "Green Party",
-     "votes": 4824
+     "votes": 4832
     },
     {
      "name": "New Zealand Loyal",
@@ -5869,9 +5869,9 @@
   {
    "eNo": 55,
    "name": "Wairarapa",
-   "votesCounted": 46516,
-   "candidateInformals": 265,
-   "partyInformals": 228,
+   "votesCounted": 46512,
+   "candidateInformals": 249,
+   "partyInformals": 226,
    "candidates": [
     {
      "name": "ALE, Victoria",
@@ -5879,31 +5879,31 @@
     },
     {
      "name": "BUTTERICK, Mike",
-     "votes": 19607
+     "votes": 19612
     },
     {
      "name": "CRAIG, Lauren",
-     "votes": 1417
+     "votes": 1418
     },
     {
      "name": "GARDNER, Jared Warren",
-     "votes": 82
+     "votes": 85
     },
     {
      "name": "McANULTY, Kieran",
-     "votes": 19688
+     "votes": 19683
     },
     {
      "name": "MARK, Ron",
-     "votes": 4000
+     "votes": 4003
     },
     {
      "name": "SHEPHERD, Matt",
-     "votes": 558
+     "votes": 561
     },
     {
      "name": "YOUNG, Barry",
-     "votes": 320
+     "votes": 322
     }
    ],
    "parties": [
@@ -5913,19 +5913,19 @@
     },
     {
      "name": "National Party",
-     "votes": 14068
+     "votes": 14067
     },
     {
      "name": "Green Party",
-     "votes": 4300
+     "votes": 4301
     },
     {
      "name": "Labour Party",
-     "votes": 13317
+     "votes": 13314
     },
     {
      "name": "New Zealand First Party",
-     "votes": 5685
+     "votes": 5687
     },
     {
      "name": "Opportunity Party",
@@ -5957,7 +5957,7 @@
     },
     {
      "name": "New Zealand Loyal",
-     "votes": 31
+     "votes": 30
     },
     {
      "name": "Te Pāti Māori",
